@@ -50,6 +50,8 @@
   # Email GUI (NixOS-level: also enables gnome-keyring + dconf). See home/email.nix.
   programs.geary.enable = true;
   programs.nix-ld.enable = true;
+  # Hermit and other prebuilt tools call FHS paths like /bin/ln and /usr/bin/basename.
+  services.envfs.enable = true;
 
   # Shell (login shell must be registered at the system level)
   programs.zsh.enable = true;
