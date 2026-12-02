@@ -31,6 +31,22 @@
     gcc # C linker for Rust build scripts (cc)
   ];
 
+  # Fonts for Linux GUI apps (T3 Code, Zed, Geary). Listed explicitly so
+  # "monospace" resolves to a Nerd Font and prompt icons render, even where
+  # the default font packages are off (NixOS-WSL disables them).
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.symbols-only # icon fallback for fonts without Nerd glyphs
+    dejavu_fonts
+    noto-fonts-color-emoji
+  ];
+  fonts.fontconfig.defaultFonts = {
+    monospace = [ "JetBrainsMonoNL Nerd Font Mono" "Symbols Nerd Font Mono" "DejaVu Sans Mono" ];
+    sansSerif = [ "DejaVu Sans" ];
+    serif = [ "DejaVu Serif" ];
+    emoji = [ "Noto Color Emoji" ];
+  };
+
   # Email GUI (NixOS-level: also enables gnome-keyring + dconf). See home/email.nix.
   programs.geary.enable = true;
   programs.nix-ld.enable = true;
