@@ -12,6 +12,29 @@
   # Which nixosConfiguration the nix-* shell helpers act on
   home.sessionVariables.NIX_FLAKE_HOST = "work";
 
+  # The corporate firewall blocks the public npm and NuGet registries, so use
+  # the internal registries. Settings follow McMaster's project .npmrc /
+  # NuGet.Config. Bun also reads ~/.npmrc.
+  home.file.".npmrc".text = ''
+    registry=https://mcm-npm.int.mcmaster.com/
+    ignore-scripts=true
+    maxsockets=4
+    fetch-retries=5
+    fetch-retry-mintimeout=2000
+    fetch-retry-maxtimeout=30000
+  '';
+
+  home.file.".nuget/NuGet/NuGet.Config".text = ''
+    <?xml version="1.0" encoding="utf-8"?>
+    <configuration>
+      <packageSources>
+        <clear />
+        <add key="mcm-nuget" value="https://mcm-nuget.int.mcmaster.com/v3/index.json" protocolVersion="3" />
+        <add key="McMaster GitLab" value="https://mcmapplicationsgitlab.int.mcmaster.com/api/v4/projects/3/packages/nuget/index.json" protocolVersion="3" />
+      </packageSources>
+    </configuration>
+  '';
+
   programs.zsh = {
     # Wave Terminal: WSL connections ignore the block's cmd:cwd, so splits and
     # widgets would always start in ~. Read it ourselves and cd there.
