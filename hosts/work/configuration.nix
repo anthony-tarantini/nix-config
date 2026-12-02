@@ -8,6 +8,15 @@
   wsl.docker-desktop.enable = true;
   wsl.extraBin = [ { src = "${pkgs.coreutils}/bin/test"; } ];
 
+  # GPU through the Windows driver (WSLg)
+  hardware.graphics.enable = true;
+
+  # Docker CLI talking to Docker Desktop's daemon on Windows
+  environment.systemPackages = with pkgs; [
+    docker-client
+    docker-compose
+  ];
+
   # Corporate CA certificates, kept outside the repo (see `work-local` in flake.nix)
   security.pki.certificateFiles =
     let

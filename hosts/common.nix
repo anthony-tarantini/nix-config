@@ -28,12 +28,8 @@
   environment.pathsToLink = [ "/share/zsh" ];
   environment.localBinInPath = true;
   environment.systemPackages = with pkgs; [
-    docker-client
-    docker-compose
     gcc # C linker for Rust build scripts (cc)
   ];
-
-  hardware.graphics.enable = true;
 
   # Email GUI (NixOS-level: also enables gnome-keyring + dconf). See home/email.nix.
   programs.geary.enable = true;
