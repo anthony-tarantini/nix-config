@@ -73,6 +73,13 @@
         path = "${pkgs.roslyn-ls}/bin/Microsoft.CodeAnalysis.LanguageServer";
         arguments = [ "--stdio" "--autoLoadProjects" ];
       };
+
+      # The Docker Compose extension downloads its server from npm, and
+      # the work npm mirror does not have it. Use the nixpkgs build instead.
+      lsp.docker-compose.binary = {
+        path = "${pkgs.docker-compose-language-service}/bin/docker-compose-langserver";
+        arguments = [ "--stdio" ];
+      };
     };
   };
 }
