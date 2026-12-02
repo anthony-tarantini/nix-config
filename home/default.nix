@@ -19,7 +19,16 @@
     wget
     claude-code
     unstable.opencode
+    # Default Bun on PATH; mise swaps in a project's .bun-version inside that project
+    unstable.bun
   ];
+
+  programs.mise = {
+    enable = true;
+    package = unstable.mise;
+    enableZshIntegration = true;
+    globalConfig.settings.idiomatic_version_file_enable_tools = [ "bun" ];
+  };
 
   # Catppuccin Macchiato for every supported program that is enabled
   # (starship, zsh-syntax-highlighting, fzf, delta, bat, ...).
