@@ -30,6 +30,7 @@
   environment.systemPackages = with pkgs; [
     docker-client
     docker-compose
+    gcc # C linker for Rust build scripts (cc)
   ];
 
   hardware.graphics.enable = true;
