@@ -21,7 +21,7 @@ NixOS + Home Manager configuration for my machines, as a flake.
 │   ├── jujutsu.nix        #   jj (identity from git, delta pager)
 │   └── zed.nix            #   Zed + language servers
 └── hosts/
-    ├── common.nix         # system settings shared by every host (nix, gc, zsh, HM wiring)
+    ├── common.nix         # system settings shared by every host (nix, gc, zsh, Podman, HM wiring)
     └── work/
         ├── configuration.nix  # WSL, Docker Desktop, corporate CA certs
         └── home.nix           # work-only HM: NIX_FLAKE_HOST, Wave fix, Zed GPU var

@@ -53,6 +53,13 @@
   # Hermit and other prebuilt tools call FHS paths like /bin/ln and /usr/bin/basename.
   services.envfs.enable = true;
 
+  # Podman: rootless, daemonless containers. No dockerCompat, so `docker`
+  # stays free for whatever Docker CLI a host installs.
+  virtualisation.podman = {
+    enable = true;
+    defaultNetwork.settings.dns_enabled = true; # containers resolve each other by name
+  };
+
   # Shell (login shell must be registered at the system level)
   programs.zsh.enable = true;
   programs.zsh.enableGlobalCompInit = false;
