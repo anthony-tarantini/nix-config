@@ -11,11 +11,24 @@
   # GPU through the Windows driver (WSLg)
   hardware.graphics.enable = true;
 
-  # Docker CLI talking to Docker Desktop's daemon on Windows
+  # Docker CLI talking to Docker Desktop's daemon on Windows, kept for Windows
+  # containers. Linux containers go through Podman (below). `podman compose`
+  # also runs docker-compose.
   environment.systemPackages = with pkgs; [
     docker-client
     docker-compose
   ];
+
+  # Podman runs containers in Podman Desktop's machine on Windows, not nested
+  # in this distro. The machine shares its rootless socket with every WSL
+  # distro. `--remote=false` doesn't override this; to reach the local engine,
+  # point CONTAINERS_CONF_OVERRIDE at a file setting `[engine] remote = false`.
+  virtualisation.containers.containersConf.settings.engine = {
+    remote = true;
+    active_service = "windows";
+    service_destinations.windows.uri =
+      "unix:///mnt/wsl/podman-sockets/podman-linux-containers/podman-user.sock";
+  };
 
   # Corporate CA certificates, kept outside the repo (see `work-local` in flake.nix)
   security.pki.certificateFiles =
