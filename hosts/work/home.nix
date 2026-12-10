@@ -22,8 +22,9 @@
   # current when kind recreates it on a new port.
   home.sessionVariables.KUBECONFIG = "/mnt/c/Users/t2tct/.kube/config";
 
-  # kubectl aliases (k, kgp, kaf, ...) and the current context and namespace in the prompt
-  programs.zsh.oh-my-zsh.plugins = [ "kubectl" ];
+  # kubectl and docker-compose aliases (k, kgp, dcup, ...), and the current
+  # kube context and namespace in the prompt
+  programs.zsh.oh-my-zsh.plugins = [ "kubectl" "docker-compose" ];
   programs.starship.settings.kubernetes.disabled = false;
 
   # Which nixosConfiguration the nix-* shell helpers act on

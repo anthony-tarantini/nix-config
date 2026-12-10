@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.zsh = {
     enable = true;
@@ -8,7 +8,7 @@
 
     oh-my-zsh = {
       enable = true;
-      plugins = [ "git" "sudo" "history" ];
+      plugins = [ "git" "sudo" "history" "jj" "podman" "extract" "copypath" "copyfile" "copybuffer" ];
       theme = "agnoster";
     };
 
@@ -84,4 +84,12 @@
 
   programs.starship.enable = true;
   programs.fzf.enable = true;
+
+  # `z foo` jumps to the most used directory matching foo
+  programs.zoxide.enable = true;
+
+  # Unknown commands report which nixpkgs package provides them, and
+  # `, cmd` runs one without installing it. Build the database once with `nix-index`.
+  programs.nix-index.enable = true;
+  home.packages = [ pkgs.comma ];
 }
