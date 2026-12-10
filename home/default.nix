@@ -21,6 +21,7 @@
     unstable.opencode
     # Default Bun on PATH; mise swaps in a project's .bun-version inside that project
     unstable.bun
+    kubectl
   ];
 
   programs.mise = {
@@ -47,6 +48,9 @@
 
   # Managed through programs.bat (not home.packages) so catppuccin can theme it
   programs.bat.enable = true;
+
+  # Kubernetes TUI; also via programs.* so catppuccin themes it
+  programs.k9s.enable = true;
 
   programs.t3code = {
     enable = true;
