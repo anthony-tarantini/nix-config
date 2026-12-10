@@ -9,6 +9,11 @@
   # Zed needs this under WSL (no real GPU)
   home.sessionVariables.ZED_ALLOW_EMULATED_GPU = "1";
 
+  # Use the Windows kubeconfig in place, so the kind cluster in Podman Desktop's
+  # machine works here (its API server is published on 127.0.0.1) and stays
+  # current when kind recreates it on a new port.
+  home.sessionVariables.KUBECONFIG = "/mnt/c/Users/t2tct/.kube/config";
+
   # Which nixosConfiguration the nix-* shell helpers act on
   home.sessionVariables.NIX_FLAKE_HOST = "work";
 
