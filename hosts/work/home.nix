@@ -1,5 +1,5 @@
 # Home Manager settings for the work machine only.
-{ inputs, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 {
   # Git email and GitLab SSH host live outside the repo (see `work-local` in flake.nix)
   imports = [ "${inputs.work-local}/home.nix" ];
@@ -12,6 +12,10 @@
 
   # Zed needs this under WSL (no real GPU)
   home.sessionVariables.ZED_ALLOW_EMULATED_GPU = "1";
+
+  # Windows Downloads and Pictures, linked into ~ so files need no copying
+  home.file."Downloads".source = config.lib.file.mkOutOfStoreSymlink "/mnt/c/Users/t2tct/Downloads";
+  home.file."Pictures".source = config.lib.file.mkOutOfStoreSymlink "/mnt/c/Users/t2tct/Pictures";
 
   # Use the Windows kubeconfig in place, so the kind cluster in Podman Desktop's
   # machine works here (its API server is published on 127.0.0.1) and stays
