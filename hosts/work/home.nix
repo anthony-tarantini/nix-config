@@ -1,10 +1,14 @@
 # Home Manager settings for the work machine only.
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   # Git email and GitLab SSH host live outside the repo (see `work-local` in flake.nix)
   imports = [ "${inputs.work-local}/home.nix" ];
 
   home.stateVersion = "26.05";
+
+  # Node 22 runs the hub's databaseaccess MCP plugin for Claude Code. The
+  # hub requires 22.19+ (for --use-system-ca).
+  home.packages = [ pkgs.nodejs_22 ];
 
   # Zed needs this under WSL (no real GPU)
   home.sessionVariables.ZED_ALLOW_EMULATED_GPU = "1";
