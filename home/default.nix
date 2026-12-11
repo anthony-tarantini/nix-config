@@ -22,6 +22,8 @@
     # Default Bun on PATH; mise swaps in a project's .bun-version inside that project
     unstable.bun
     kubectl
+    # Flux CLI; unstable to match the cluster's Flux 2.10.x controllers
+    unstable.fluxcd
   ];
 
   programs.mise = {
