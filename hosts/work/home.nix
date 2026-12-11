@@ -5,6 +5,7 @@
   imports = [
     "${inputs.work-local}/home.nix"
     ./buzz.nix
+    ./cargo-sweep.nix
   ];
 
   home.stateVersion = "26.05";
