@@ -25,6 +25,7 @@
   };
 
   # System
+  time.timeZone = "America/Chicago";
   environment.pathsToLink = [ "/share/zsh" ];
   environment.localBinInPath = true;
   environment.systemPackages = with pkgs; [
