@@ -2,7 +2,10 @@
 { config, inputs, pkgs, ... }:
 {
   # Git email and GitLab SSH host live outside the repo (see `work-local` in flake.nix)
-  imports = [ "${inputs.work-local}/home.nix" ];
+  imports = [
+    "${inputs.work-local}/home.nix"
+    ./buzz.nix
+  ];
 
   home.stateVersion = "26.05";
 
