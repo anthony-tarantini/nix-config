@@ -24,6 +24,8 @@
     kubectl
     # Flux CLI; unstable to match the cluster's Flux 2.10.x controllers
     unstable.fluxcd
+    # Flux TUI; unstable for a release current with Flux 2.10.x
+    unstable.flux9s
   ];
 
   programs.mise = {
