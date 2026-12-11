@@ -17,10 +17,16 @@
   home.file."Downloads".source = config.lib.file.mkOutOfStoreSymlink "/mnt/c/Users/t2tct/Downloads";
   home.file."Pictures".source = config.lib.file.mkOutOfStoreSymlink "/mnt/c/Users/t2tct/Pictures";
 
-  # Use the Windows kubeconfig in place, so the kind cluster in Podman Desktop's
-  # machine works here (its API server is published on 127.0.0.1) and stays
-  # current when kind recreates it on a new port.
-  home.sessionVariables.KUBECONFIG = "/mnt/c/Users/t2tct/.kube/config";
+  # kubectl merges these in memory; switch with `kubectl config use-context`.
+  # - Windows kubeconfig, read in place: the kind cluster in Podman Desktop's
+  #   machine works here (its API server is published on 127.0.0.1) and stays
+  #   current when kind recreates it on a new port. First, so it holds the
+  #   default current-context and is where `kubectl config` writes changes.
+  # - ~/.kube/workspace: the remote dev cluster.
+  home.sessionVariables.KUBECONFIG = builtins.concatStringsSep ":" [
+    "${config.home.homeDirectory}/.kube/local"
+    "${config.home.homeDirectory}/.kube/fellowship"
+  ];
 
   # kubectl and docker-compose aliases (k, kgp, dcup, ...), and the current
   # kube context and namespace in the prompt
