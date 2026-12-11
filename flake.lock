@@ -142,8 +142,8 @@
     "work-local": {
       "flake": false,
       "locked": {
-        "lastModified": 1795104992,
-        "narHash": "sha256-JMYijgsHDA8Jd+G5bRiLsghcVpzzKSncB9dBfxdSjts=",
+        "lastModified": 1796930148,
+        "narHash": "sha256-L8IKfMryL3Lm2JalvzQuDYXA/vrg0iRvY3vpupWcAzs=",
         "path": "/home/nixos/.config/nix-work",
         "type": "path"
       },
