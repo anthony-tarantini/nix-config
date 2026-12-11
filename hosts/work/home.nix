@@ -60,6 +60,14 @@
   '';
 
   programs.zsh = {
+    # Docker Desktop runs Windows containers, which listen only on a Windows
+    # named pipe that the Linux CLI can't open. Use the Windows CLI instead.
+    # The docker-compose alias also covers the oh-my-zsh plugin's dcup etc.
+    shellAliases = {
+      docker = "'/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe'";
+      docker-compose = "'/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe' compose";
+    };
+
     # Wave Terminal: WSL connections ignore the block's cmd:cwd, so splits and
     # widgets would always start in ~. Read it ourselves and cd there.
     initContent = ''

@@ -5,7 +5,6 @@
   wsl.enable = true;
   wsl.defaultUser = user;
   wsl.useWindowsDriver = true;
-  wsl.docker-desktop.enable = true;
   wsl.extraBin = [ { src = "${pkgs.coreutils}/bin/test"; } ];
 
   # GPU through the Windows driver (WSLg)
