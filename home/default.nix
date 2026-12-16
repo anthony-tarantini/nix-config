@@ -26,6 +26,9 @@
     unstable.fluxcd
     # Flux TUI; unstable for a release current with Flux 2.10.x
     unstable.flux9s
+    # SOPS + age for encrypting cluster secrets that Flux decrypts in-cluster
+    sops
+    age
   ];
 
   programs.mise = {
