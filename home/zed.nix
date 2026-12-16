@@ -11,6 +11,7 @@
       "eslint"
       "git-firefly"
       "nix"
+      "quint"
       "toml"
       "typst"
     ];
@@ -53,6 +54,9 @@
     userSettings = {
       languages = {
         Nix.language_servers = [ "nixd" "!nil" ];
+        # Highlighting only: the extension's server comes from npm, and no
+        # version yet meets the work mirror's CVE and age policy.
+        Quint.language_servers = [ "!quint-language-server" ];
         Python = {
           language_servers = [ "basedpyright" "ruff" "!pyright" "!pylsp" "..." ];
           formatter.language_server.name = "ruff";
