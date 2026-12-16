@@ -7,10 +7,10 @@
 { pkgs, ... }:
 let
   pname = "buzz";
-  version = "1.0.15";
+  version = "1.0.19";
   src = pkgs.fetchurl {
     url = "https://github.com/block/buzz-app/releases/download/v${version}/Buzz_${version}_x86_64.AppImage";
-    hash = "sha256-8zV1WjFqx7Z1lzH2evegl6cl2zNcOn8VfiIwbqj3a0U=";
+    hash = "sha256-4ykjVT3syEk4M7IO6bxN3JkwdtmD1n17SBGImKDvuUQ=";
   };
   contents = pkgs.appimageTools.extract { inherit pname version src; };
 
@@ -33,10 +33,12 @@ let
     #   plugin dir to it and Buzz's usr/bin/Buzz shim then unsets the whole
     #   variable, leaving only nixpkgs gstreamer's built-in dir (2 core plugins).
     #   Neither touches GST_PLUGIN_PATH_1_0, which is scanned in addition.
-    # - WebKit's DMA-BUF renderer fails on WSLg's GPU and leaves a blank window.
+    # - Don't set WEBKIT_DISABLE_DMABUF_RENDERER. In the bundled WebKitGTK 2.52
+    #   it leaves the GTK view with no accelerated backing store, and the first
+    #   page that enters compositing mode (e.g. "join with an invite link")
+    #   segfaults in AcceleratedBackingStore::update.
     profile = ''
       export GST_PLUGIN_PATH_1_0=/usr/lib64/gstreamer-1.0
-      export WEBKIT_DISABLE_DMABUF_RENDERER=1
     '';
 
     # The app links its bundled CLI to ~/.local/bin/buzz on every start, which
