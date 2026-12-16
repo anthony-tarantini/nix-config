@@ -9,6 +9,8 @@
 
   # GPU through the Windows driver (WSLg)
   hardware.graphics.enable = true;
+  # /dev/dri/card0 is root:video; without it WebKit apps (Buzz) can't open the GPU.
+  users.users.${user}.extraGroups = [ "video" "render" ];
 
   # Docker CLI talking to Docker Desktop's daemon on Windows, kept for Windows
   # containers. Linux containers go through Podman (below). `podman compose`
